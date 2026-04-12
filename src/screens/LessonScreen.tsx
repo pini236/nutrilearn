@@ -56,8 +56,9 @@ export function LessonScreen({ lessonId, onClose }: LessonScreenProps) {
                 questionNumber={cardIndex + 1}
                 totalQuestions={totalCards}
                 xpPerQuestion={xpPerQuestion}
-                onCorrect={() => { handleCorrect(); setTimeout(advanceCard, 1500) }}
-                onWrong={() => { onWrongAnswer(); setTimeout(advanceCard, 1800) }}
+                onCorrect={handleCorrect}
+                onWrong={onWrongAnswer}
+                onAdvance={advanceCard}
               />
             )}
           </>

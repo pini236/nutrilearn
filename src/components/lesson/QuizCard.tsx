@@ -8,9 +8,10 @@ interface QuizCardProps {
   xpPerQuestion: number
   onCorrect: () => void
   onWrong: () => void
+  onAdvance: () => void
 }
 
-export function QuizCard({ card, questionNumber, totalQuestions, xpPerQuestion, onCorrect, onWrong }: QuizCardProps) {
+export function QuizCard({ card, questionNumber, totalQuestions, xpPerQuestion, onCorrect, onWrong, onAdvance }: QuizCardProps) {
   const [selected, setSelected] = useState<number | null>(null)
   const [revealed, setRevealed] = useState(false)
 
@@ -117,7 +118,7 @@ export function QuizCard({ card, questionNumber, totalQuestions, xpPerQuestion, 
       {/* Next button - only shown after answer */}
       {revealed && (
         <button
-          onClick={selected === card.correctIndex ? onCorrect : onWrong}
+          onClick={onAdvance}
           className="w-full py-3 rounded-xl font-heading text-sm font-bold text-white"
           style={{ background: 'linear-gradient(135deg,#16A34A,#22C55E)', boxShadow: '0 6px 20px rgba(34,197,94,0.28)' }}
         >

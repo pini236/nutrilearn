@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { getLevelLabel, getXPToNextLevel } from '../../lib/xp'
+import { getLevelFromXP, getLevelLabel, getXPToNextLevel } from '../../lib/xp'
 
 interface LevelUpScreenProps {
   lessonTitle: string
@@ -13,7 +13,7 @@ export function LevelUpScreen({ lessonTitle, xpEarned, totalXP, streak, onContin
   const [animated, setAnimated] = useState(false)
   useEffect(() => { setTimeout(() => setAnimated(true), 100) }, [])
 
-  const level = Math.floor(totalXP / 100) + 1
+  const level = getLevelFromXP(totalXP)
   const { current, needed } = getXPToNextLevel(totalXP)
   const label = getLevelLabel(level)
 

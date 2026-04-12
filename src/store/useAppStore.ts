@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { AppState, AppActions, LessonState, MacroTargets } from '../types'
 import { CURRICULUM } from '../data/curriculum'
+import { getLevelFromXP } from '../lib/xp'
 
 function buildInitialLessons(): Record<string, LessonState> {
   const lessons: Record<string, LessonState> = {}
@@ -51,7 +52,7 @@ export const useAppStore = create<Store>()(
         }
 
         const newXP = state.xp + xpEarned
-        const newLevel = Math.floor(newXP / 100) + 1
+        const newLevel = getLevelFromXP(newXP)
 
         set({
           lessons: updatedLessons,

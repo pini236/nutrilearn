@@ -4,9 +4,10 @@ interface CalorieRingProps {
   calorieGoal: number
   xp: number
   xpToNext: number
+  level: number
 }
 
-export function CalorieRing({ calorieGoal, xp, xpToNext }: CalorieRingProps) {
+export function CalorieRing({ calorieGoal, xp, xpToNext, level }: CalorieRingProps) {
   const [animated, setAnimated] = useState(false)
   useEffect(() => { setTimeout(() => setAnimated(true), 300) }, [])
 
@@ -16,7 +17,7 @@ export function CalorieRing({ calorieGoal, xp, xpToNext }: CalorieRingProps) {
   const innerCirc = 2 * Math.PI * innerR  // ~176
 
   // Outer ring: XP progress toward next level
-  const xpFraction = Math.min(xp / (xp + xpToNext), 1)
+  const xpFraction = xpToNext > 0 ? Math.min(xp / xpToNext, 1) : 1
   const outerOffset = animated ? outerCirc * (1 - xpFraction) : outerCirc
 
   // Inner ring: static 70% as placeholder for calorie progress
@@ -59,7 +60,7 @@ export function CalorieRing({ calorieGoal, xp, xpToNext }: CalorieRingProps) {
         <span className="font-heading text-base font-bold tracking-tight leading-none text-white">
           {calorieGoal.toLocaleString()}
         </span>
-        <span className="text-[8.5px] font-bold text-go mt-0.5">Level {Math.floor(xp / 100) + 1}</span>
+        <span className="text-[8.5px] font-bold text-go mt-0.5">Level {level}</span>
       </div>
     </div>
   )

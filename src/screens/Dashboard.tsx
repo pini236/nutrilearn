@@ -4,7 +4,7 @@ import { Pill } from '../components/ui/Pill'
 import { CalorieRing } from '../components/ui/CalorieRing'
 import { MacroBar } from '../components/ui/MacroBar'
 import { LearningPath } from '../components/path/LearningPath'
-import { getXPToNextLevel } from '../lib/xp'
+import { getXPToNextLevel, getLevelFromXP } from '../lib/xp'
 
 interface DashboardProps {
   onStartLesson: (lessonId: string) => void
@@ -13,6 +13,7 @@ interface DashboardProps {
 export function Dashboard({ onStartLesson }: DashboardProps) {
   const { streak, xp, calorieGoal, macroTargets, lessons } = useAppStore()
   const { current: xpCurrent, needed: xpNeeded } = getXPToNextLevel(xp)
+  const level = getLevelFromXP(xp)
 
   const completedLessons = Object.values(lessons).filter(l => l.status === 'done').length
   const totalLessons = Object.keys(lessons).length
@@ -54,7 +55,7 @@ export function Dashboard({ onStartLesson }: DashboardProps) {
           className="flex items-center gap-2.5 p-2.5 rounded-2xl mb-3"
           style={{ background: 'rgba(255,255,255,0.035)', border: '1px solid rgba(255,255,255,0.08)' }}
         >
-          <CalorieRing calorieGoal={calorieGoal} xp={xpCurrent} xpToNext={xpNeeded} />
+          <CalorieRing calorieGoal={calorieGoal} xp={xpCurrent} xpToNext={xpNeeded} level={level} />
           <div className="flex-1 flex flex-col gap-1.5">
             <MacroBar label="Protein" grams={macroTargets.protein} fraction={0.72} dotColor="#22C55E" />
             <MacroBar label="Carbs"   grams={macroTargets.carbs}   fraction={0.55} dotColor="#3B82F6" />

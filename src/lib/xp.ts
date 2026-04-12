@@ -13,9 +13,10 @@ export function getXPToNextLevel(xp: number): { current: number; needed: number 
   const level = getLevelFromXP(xp)
   const levelStart = LEVEL_THRESHOLDS[level - 1] ?? 0
   const levelEnd = LEVEL_THRESHOLDS[level] ?? LEVEL_THRESHOLDS[LEVEL_THRESHOLDS.length - 1]
+  const needed = Math.max(levelEnd - levelStart, 1)
   return {
     current: xp - levelStart,
-    needed: levelEnd - levelStart,
+    needed,
   }
 }
 
