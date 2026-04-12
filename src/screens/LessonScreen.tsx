@@ -36,7 +36,7 @@ export function LessonScreen({ lessonId, onClose }: LessonScreenProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto" style={{ background: '#030814' }}>
       <AuroraBackground />
-      <div className="relative z-10 w-full max-w-[305px] px-3.5 pt-3.5 pb-8">
+      <div className="relative z-10 w-full max-w-[430px] mx-auto px-4 pt-6 pb-8">
 
         {phase === 'card' ? (
           <>

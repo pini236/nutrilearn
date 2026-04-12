@@ -3,9 +3,20 @@
 @tailwind components;
 @tailwind utilities;
 
+html, body, #root {
+  min-height: 100%;
+  min-height: 100dvh;
+}
+
 body {
   background-color: #030814;
   color: #F8FAFC;
   font-family: 'DM Sans', sans-serif;
   -webkit-font-smoothing: antialiased;
+  margin: 0;
+}
+
+/* Safe area support for notched phones */
+.pt-safe {
+  padding-top: max(1.5rem, env(safe-area-inset-top));
 }

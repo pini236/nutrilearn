@@ -19,22 +19,10 @@ export function Dashboard({ onStartLesson }: DashboardProps) {
   const totalLessons = Object.keys(lessons).length
 
   return (
-    <div className="min-h-screen flex flex-col items-center" style={{ background: '#030814' }}>
+    <div className="min-h-screen" style={{ background: '#030814' }}>
       <AuroraBackground />
 
-      <div className="relative z-10 w-full max-w-[305px] px-3.5 pt-3.5 pb-4">
-        {/* Status bar mock */}
-        <div className="flex items-center justify-between mb-3">
-          <span className="font-heading text-xs font-bold tracking-wide">9:41</span>
-          <div className="flex items-center gap-1 opacity-60">
-            <svg width="14" height="10" viewBox="0 0 14 10" fill="white">
-              <rect x="0" y="4" width="2.5" height="6" rx=".5"/>
-              <rect x="3.5" y="2.5" width="2.5" height="7.5" rx=".5"/>
-              <rect x="7" y="1" width="2.5" height="9" rx=".5"/>
-              <rect x="10.5" y="0" width="2.5" height="10" rx=".5"/>
-            </svg>
-          </div>
-        </div>
+      <div className="relative z-10 w-full max-w-[430px] mx-auto px-4 pt-safe pt-6 pb-8">
 
         {/* Top pills */}
         <div className="flex items-center justify-between mb-3">
@@ -75,7 +63,9 @@ export function Dashboard({ onStartLesson }: DashboardProps) {
           </div>
         </div>
 
-        <LearningPath lessons={lessons} onStartLesson={onStartLesson} />
+        <div className="flex justify-center">
+          <LearningPath lessons={lessons} onStartLesson={onStartLesson} />
+        </div>
 
         {/* Bottom nav */}
         <div className="flex justify-around pt-2.5 mt-3" style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}>
