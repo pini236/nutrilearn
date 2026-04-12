@@ -1,18 +1,24 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Dashboard } from './screens/Dashboard'
+import { LessonScreen } from './screens/LessonScreen'
+import { useAppStore } from './store/useAppStore'
 
 export default function App() {
   const [activeLessonId, setActiveLessonId] = useState<string | null>(null)
+  const checkAndUpdateStreak = useAppStore(s => s.checkAndUpdateStreak)
+
+  useEffect(() => {
+    checkAndUpdateStreak()
+  }, [checkAndUpdateStreak])
 
   return (
     <>
-      <Dashboard onStartLesson={(id) => setActiveLessonId(id)} />
-      {/* LessonScreen mounts here in Task 10 */}
+      <Dashboard onStartLesson={setActiveLessonId} />
       {activeLessonId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink">
-          <p className="text-white/50 font-heading">Lesson coming in Task 10...</p>
-          <button onClick={() => setActiveLessonId(null)} className="ml-4 text-go underline">Close</button>
-        </div>
+        <LessonScreen
+          lessonId={activeLessonId}
+          onClose={() => setActiveLessonId(null)}
+        />
       )}
     </>
   )
